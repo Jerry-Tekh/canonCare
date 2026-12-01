@@ -8,6 +8,9 @@ import {
 import { GiMedicalPack } from 'react-icons/gi';
 import patientDashboard from '../../assets/Dashboard/PatientDashboard.png';
 import doctorDashboard from '../../assets/Dashboard/docDashboard.png';
+import doctorPhotoOne from '../../assets/docor.webp';
+import doctorPhotoTwo from '../../assets/doctor2.webp';
+import doctorPhotoThree from '../../assets/doctor3.webp';
 import styles from './LandingPage.module.css';
 
 const CONTACT_EMAIL = 'contact@canoncare.com';
@@ -40,10 +43,6 @@ const LandingPage = () => {
   };
 
   return <div className={styles.page}>
-    <div className={styles.topbar}><div className={styles.topbarInner}>
-      <span>Canon Care patient and clinician portal</span>
-      <Link to="/login">Patient sign in <FiArrowRight /></Link>
-    </div></div>
     <header className={styles.nav}><div className={styles.navInner}>
       <Link to="/" className={styles.logo} aria-label="Canon Care home">
         <span className={styles.logoMark}><GiMedicalPack /></span>
@@ -52,6 +51,7 @@ const LandingPage = () => {
       <nav id="primary-navigation" className={`${styles.navLinks} ${mobileNavOpen ? styles.navLinksOpen : ''}`} style={mobileNavPanelStyle} aria-label="Main navigation">
         <a href="#home" onClick={closeMobileNav} style={mobileNavLinkStyle}>Home</a>
         <a href="#appointments" onClick={closeMobileNav} style={mobileNavLinkStyle}>Appointments</a>
+        <a href="#care-team" onClick={closeMobileNav} style={mobileNavLinkStyle}>Our doctors</a>
         <a href="#portal" onClick={closeMobileNav} style={mobileNavLinkStyle}>Patient portal</a>
         <a href="#contact" onClick={closeMobileNav} style={mobileNavLinkStyle}>Contact</a>
         <a href="#faq" onClick={closeMobileNav} style={mobileNavLinkStyle}>FAQ</a>
@@ -93,6 +93,28 @@ const LandingPage = () => {
           <li><span className={styles.stepNumber}>03</span><div><h3>Check the status</h3><p>Return to My Appointments for updates. Sign in to message your doctor about non-urgent care.</p></div></li>
         </ol>
         <Link to="/register?role=patient" className={styles.inlineLink}>Start an appointment request <FiArrowRight /></Link>
+      </section>
+
+      <section className={styles.teamSection} id="care-team">
+        <div className={`${styles.sectionIntro} ${styles.teamIntro}`}>
+          <span className={styles.eyebrow}>YOUR CARE TEAM</span>
+          <h2>Meet the people behind your care.</h2>
+          <p>Get to know the clinicians who can support your health. Doctor photos and profile details can be added to these cards.</p>
+        </div>
+        <div className={styles.teamGrid}>
+          {[doctorPhotoOne, doctorPhotoTwo, doctorPhotoThree].map((photo, slot) => <article className={styles.teamCard} key={photo}>
+            <div className={styles.teamPortrait}>
+              <img src={photo} alt={`Canon Care doctor ${slot + 1}`} loading="lazy" />
+            </div>
+            <div className={styles.teamDetails}>
+              <span className={styles.teamLabel}>CANON CARE CLINICIAN</span>
+              <h3>Doctor name</h3>
+              <p className={styles.teamSpecialty}>Specialty</p>
+              <p className={styles.teamBio}>Add a short introduction for this clinician.</p>
+              <Link to="/register?role=patient" className={styles.teamLink}>Request an appointment <FiArrowRight /></Link>
+            </div>
+          </article>)}
+        </div>
       </section>
 
       <section className={styles.portalSection} id="portal">

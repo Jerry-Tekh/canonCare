@@ -21,7 +21,7 @@
 .intro{font-size:.9rem;color:var(--auth-muted);line-height:1.65;margin:0 0 1.6rem}
 .form{display:flex;flex-direction:column;gap:1rem}
 .pairGrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.form :global(button[type='submit']){background:#00b99b!important;border-color:#00b99b!important;border-radius:9px!important;box-shadow:0 9px 22px rgba(0,185,155,.18);margin-top:.25rem}
+.form :global(button[type='submit']){background:#00a98d!important;border-color:#00a98d!important;border-radius:12px!important;box-shadow:0 4px 12px rgba(0,169,141,.2);margin-top:.25rem}
 .content :global(input:focus),.content :global(select:focus){border-color:#00b99b!important;box-shadow:0 0 0 3px rgba(0,185,155,.11)!important}
 .error{padding:.8rem 1rem;border-radius:9px;background:#fff0f0;color:#bf3131;border:1px solid #f2cccc;font-size:.82rem;font-weight:600;margin-bottom:1rem}
 .signIn{text-align:center;color:var(--auth-muted);font-size:.82rem;margin:1.2rem 0 .65rem}.signIn a{color:#008f79;font-weight:700;text-decoration:none}.signIn a:hover{text-decoration:underline}
@@ -40,3 +40,12 @@
 .signIn a{color:#007d69}
 .page :global(a:focus-visible),.page :global(button:focus-visible){outline:3px solid #00a88e;outline-offset:3px;border-radius:6px}
 .page :global(input:focus-visible),.page :global(select:focus-visible){outline:3px solid rgba(0,168,142,.3);outline-offset:2px}
+
+/* Landing page card treatment */
+.page{--auth-frame:clamp(1rem,3vw,2.5rem);position:relative;isolation:isolate;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;padding:var(--auth-frame);background-color:#38aa9e;background-image:radial-gradient(circle at 12% 24%,transparent 0 18px,rgba(186,255,248,.2) 19px 26px,transparent 27px),radial-gradient(circle at 88% 18%,transparent 0 27px,rgba(186,255,248,.16) 28px 36px,transparent 37px)}
+.page::before{position:absolute;z-index:-1;inset:var(--auth-frame);border-radius:16px;background:#fff;content:''}
+.visual{grid-column:1;grid-row:1;box-sizing:border-box;min-height:620px;border-radius:16px 0 0 16px;background-color:#59d6ca;background-image:linear-gradient(180deg,rgba(18,68,67,.08),rgba(18,68,67,.7)),url('../../assets/doctor2.webp');background-position:center;background-size:cover}
+.visual::after{background:linear-gradient(135deg,rgba(0,189,157,.16),transparent 48%)}
+.content{grid-column:2;grid-row:1;box-sizing:border-box;min-height:0;border-radius:0 16px 16px 0;background:transparent}
+@media(max-width:1000px){.page{grid-template-columns:1fr;padding:0;background:#fff}.page::before{display:none}.visual{grid-column:1;grid-row:1;min-height:300px;border-radius:0}.content{grid-column:1;grid-row:2;min-height:auto;padding:2.5rem 1.5rem;border-radius:0}}
+@media(max-width:520px){.visual{min-height:260px;padding:1rem 1rem 1.2rem}.content{padding:1.5rem 1rem 2rem}}

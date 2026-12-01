@@ -1,70 +1,76 @@
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
   gap: var(--space-2);
-  padding: 0.625rem 1.25rem;
-  font-size: var(--text-base);
-  font-weight: 600;
-  border: none;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-  position: relative;
-  overflow: hidden;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
   font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 650;
   line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+    box-shadow .18s ease, transform .18s ease;
 }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn:not(:disabled):active { transform: scale(0.97); }
 
-.primary {
-  background: var(--color-primary-light);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(37,99,176,0.3);
+.btn:focus-visible {
+  outline: 3px solid rgba(0, 168, 142, .32);
+  outline-offset: 2px;
 }
-.primary:not(:disabled):hover { background: var(--color-primary); box-shadow: 0 4px 16px rgba(37,99,176,0.4); }
+.btn:not(:disabled):hover { transform: translateY(-1px); }
+.btn:not(:disabled):active { transform: translateY(0) scale(.98); }
+.btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 
+.primary,
 .teal {
-  background: var(--color-teal);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(13,148,136,0.3);
+  background: #00a98d;
+  box-shadow: 0 4px 12px rgba(0, 169, 141, .2);
 }
-.teal:not(:disabled):hover { background: #0b7c72; }
+.primary:not(:disabled):hover,
+.teal:not(:disabled):hover {
+  background: #008f79;
+  box-shadow: 0 7px 18px rgba(0, 143, 121, .24);
+}
 
 .outline {
-  background: transparent;
-  color: var(--color-primary-light);
-  border: 1.5px solid var(--color-primary-light);
+  color: #008573;
+  border-color: #00a98d;
+  background: #fff;
 }
-.outline:not(:disabled):hover { background: var(--color-slate-light); }
+.outline:not(:disabled):hover { background: #effaf7; box-shadow: 0 3px 10px rgba(0, 143, 121, .1); }
 
 .ghost {
-  background: transparent;
   color: var(--text-secondary);
-  border: 1.5px solid var(--border-color);
+  border-color: var(--border-color);
+  background: #fff;
 }
-.ghost:not(:disabled):hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.ghost:not(:disabled):hover { color: #007d69; border-color: #a9dacf; background: #f3faf8; }
 
 .danger {
-  background: var(--color-error);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(220,38,38,0.3);
+  background: var(--color-error);
+  box-shadow: 0 3px 10px rgba(220, 38, 38, .16);
 }
-.danger:not(:disabled):hover { background: #b91c1c; }
+.danger:not(:disabled):hover { background: #b91c1c; box-shadow: 0 6px 14px rgba(185, 28, 28, .2); }
 
-.sm  { min-height: 40px; padding: 0.45rem 0.95rem; font-size: var(--text-sm); }
-.lg  { padding: 0.875rem 1.75rem; font-size: var(--text-lg); }
-.xl  { padding: 1rem 2rem; font-size: var(--text-xl); }
-
+.sm { min-height: 38px; padding: .45rem .85rem; font-size: var(--text-sm); }
+.lg { min-height: 48px; padding: .8rem 1.45rem; font-size: var(--text-lg); }
+.xl { min-height: 52px; padding: .9rem 1.7rem; font-size: var(--text-xl); }
 .fullWidth { width: 100%; }
-.rounded   { border-radius: var(--border-radius-full); }
+.rounded { border-radius: var(--border-radius-full); }
 
 .loadingMark { display: inline-flex; align-items: center; gap: 2px; height: 1em; }
-.loadingMark i { width: 3px; height: 0.45em; border-radius: 2px; background: currentColor; opacity: .45; animation: loadingPulse .8s ease-in-out infinite alternate; }
+.loadingMark i { width: 3px; height: .45em; border-radius: 2px; background: currentColor; opacity: .55; animation: loadingPulse .8s ease-in-out infinite alternate; }
 .loadingMark i:nth-child(2) { animation-delay: .15s; }
 .loadingMark i:nth-child(3) { animation-delay: .3s; }
 @keyframes loadingPulse { to { height: .95em; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .loadingMark i { animation: none; opacity: .75; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .loadingMark i { animation: none; opacity: .75; }
+}
