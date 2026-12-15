@@ -102,13 +102,17 @@ const LandingPage = () => {
           <p>Get to know the clinicians who can support your health. Doctor photos and profile details can be added to these cards.</p>
         </div>
         <div className={styles.teamGrid}>
-          {[doctorPhotoOne, doctorPhotoTwo, doctorPhotoThree].map((photo, slot) => <article className={styles.teamCard} key={photo}>
+          {[
+            { photo: doctorPhotoOne, name: 'Dr. Adeola Adebayo' },
+            { photo: doctorPhotoTwo, name: 'Dr. Damilola Adeyemi' },
+            { photo: doctorPhotoThree, name: 'Dr. Yetunde Akinola' },
+          ].map(({ photo, name }) => <article className={styles.teamCard} key={photo}>
             <div className={styles.teamPortrait}>
-              <img src={photo} alt={`Canon Care doctor ${slot + 1}`} loading="lazy" />
+              <img src={photo} alt={`${name}, Canon Care clinician`} loading="lazy" />
             </div>
             <div className={styles.teamDetails}>
               <span className={styles.teamLabel}>CANON CARE CLINICIAN</span>
-              <h3>Doctor name</h3>
+              <h3>{name}</h3>
               <p className={styles.teamSpecialty}>Specialty</p>
               <p className={styles.teamBio}>Add a short introduction for this clinician.</p>
               <Link to="/register?role=patient" className={styles.teamLink}>Request an appointment <FiArrowRight /></Link>

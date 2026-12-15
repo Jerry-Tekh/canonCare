@@ -55,8 +55,8 @@
 .teamDetails h3{margin:.48rem 0 .15rem;color:var(--ink);font:700 1.1rem 'Manrope',sans-serif}
 .teamSpecialty{margin:0;color:#008573;font-size:.85rem;font-weight:650}
 .teamBio{min-height:2.8em;margin:.8rem 0 1rem;color:var(--muted);font-size:.85rem;line-height:1.6}
-.teamLink{display:inline-flex;align-items:center;gap:.45rem;color:#008573;text-decoration:none;font-size:.83rem;font-weight:700}
-.teamLink:hover{color:#006f60}
+.teamLink{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.5rem .8rem;border:1px solid #cde6df;border-radius:12px;background:#f8fcfb;color:#008573;text-decoration:none;font-size:.83rem;font-weight:700;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.teamLink:hover{border-color:#a9dacf;background:#effaf7;color:#006f60;transform:translateY(-1px)}
 
 .portalSection{padding:80px max(24px,calc((100% - 1180px)/2)) 86px;background:var(--wash)}
 .portalSection .sectionIntro{margin:0 auto 2rem}
